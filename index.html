@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Israel · Guía de viaje (Versión 2.0 Minimalista) | Grupo Israel</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#121417',
+            surface: '#1a1d21',
+            surfaceAlt: '#22262c',
+            borderHair: '#2d323a',
+            textMain: '#e8eaed',
+            textMuted: '#9aa0a6',
+            accentSand: '#c4b59d',
+            accentSlate: '#7a8b99',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #121417;
+      color: #e8eaed;
+      overflow-x: hidden;
+    }
+
+    /* Margen superior para que el header fijo no tape los anclajes */
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    /* Desplegables de escritorio en hover y con clase .open */
+    .dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .dropdown-group:hover .dropdown-panel,
+      .dropdown-group.open .dropdown-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    }
+    .dropdown-group.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Transición suave de pestañas */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animación sutil al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilizado sutil de acordeón (FAQ) */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accentSand/25 selection:text-textMain">
+
+  <!-- NAVEGACIÓN SUPERIOR COMPACTA CON DESPLEGABLES -->
+  <header class="sticky top-0 z-40 h-14 bg-bgBase/90 backdrop-blur-md border-b border-borderHair">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+      <!-- Marca minimalista -->
+      <a href="#presentacion" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-accentSand group-hover:scale-125 transition"></span>
+        <span class="font-serif text-base sm:text-lg tracking-wide text-textMain font-medium">Israel · Guía</span>
+      </a>
+
+      <!-- Menú de escritorio con 4 desplegables compactos -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+        <!-- Desplegable 1: Descubrir -->
+        <div class="dropdown-group relative">
+          <button type="button" class="dropdown-trigger flex items-center gap-1.5 px-3.5 py-2 text-sm text-textMuted hover:text-textMain transition rounded-lg" aria-expanded="false">
+            Descubrir
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute left-0 top-full mt-1 w-48 bg-surface border border-borderHair rounded-xl shadow-xl py-1.5">
+            <a href="#presentacion" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Presentación</a>
+            <a href="#lugares" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Lugares de interés</a>
+          </div>
+        </div>
+
+        <!-- Desplegable 2: Cultura -->
+        <div class="dropdown-group relative">
+          <button type="button" class="dropdown-trigger flex items-center gap-1.5 px-3.5 py-2 text-sm text-textMuted hover:text-textMain transition rounded-lg" aria-expanded="false">
+            Cultura
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute left-0 top-full mt-1 w-52 bg-surface border border-borderHair rounded-xl shadow-xl py-1.5">
+            <a href="#gastronomia" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Gastronomía</a>
+            <a href="#cultura" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Cultura y tradiciones</a>
+          </div>
+        </div>
+
+        <!-- Desplegable 3: Galería -->
+        <div class="dropdown-group relative">
+          <button type="button" class="dropdown-trigger flex items-center gap-1.5 px-3.5 py-2 text-sm text-textMuted hover:text-textMain transition rounded-lg" aria-expanded="false">
+            Galería
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute left-0 top-full mt-1 w-48 bg-surface border border-borderHair rounded-xl shadow-xl py-1.5">
+            <a href="#galeria" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Fotografías</a>
+            <a href="#consejos-visuales" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Consejos visuales</a>
+          </div>
+        </div>
+
+        <!-- Desplegable 4: Viaje -->
+        <div class="dropdown-group relative">
+          <button type="button" class="dropdown-trigger flex items-center gap-1.5 px-3.5 py-2 text-sm text-textMuted hover:text-textMain transition rounded-lg" aria-expanded="false">
+            Viaje
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute right-0 top-full mt-1 w-52 bg-surface border border-borderHair rounded-xl shadow-xl py-1.5">
+            <a href="#info-practica" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Información práctica</a>
+            <a href="#preguntas" class="block px-4 py-2 text-sm text-textMuted hover:text-textMain hover:bg-surfaceAlt transition">Preguntas clave</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Botón menú móvil -->
+      <button id="mobile-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden p-2 rounded-lg text-textMuted hover:text-textMain hover:bg-surface transition">
+        <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Menú móvil tipo cajón -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-surface border-b border-borderHair px-4 py-4 space-y-3 shadow-2xl">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-accentSand mb-1.5 px-2">Descubrir</p>
+        <a href="#presentacion" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Presentación</a>
+        <a href="#lugares" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Lugares de interés</a>
+      </div>
+      <div class="border-t border-borderHair pt-2.5">
+        <p class="text-[11px] uppercase tracking-widest text-accentSand mb-1.5 px-2">Cultura</p>
+        <a href="#gastronomia" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Gastronomía</a>
+        <a href="#cultura" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Cultura y tradiciones</a>
+      </div>
+      <div class="border-t border-borderHair pt-2.5">
+        <p class="text-[11px] uppercase tracking-widest text-accentSand mb-1.5 px-2">Galería</p>
+        <a href="#galeria" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Fotografías</a>
+        <a href="#consejos-visuales" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Consejos visuales</a>
+      </div>
+      <div class="border-t border-borderHair pt-2.5">
+        <p class="text-[11px] uppercase tracking-widest text-accentSand mb-1.5 px-2">Viaje</p>
+        <a href="#info-practica" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Información práctica</a>
+        <a href="#preguntas" class="mobile-link block px-2 py-1.5 text-sm text-textMain hover:text-accentSand transition">Preguntas clave</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PRESENTACIÓN DEL DESTINO -->
+    <section id="presentacion" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
+      <div class="max-w-3xl reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-4">Oriente Medio · Costa oriental del Mediterráneo</p>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-textMain leading-[1.15] mb-6">
+          Israel: una guía serena entre historia, ciudad y paisaje
+        </h1>
+        <p class="text-base sm:text-lg text-textMuted leading-relaxed font-light mb-8">
+          Situado en el extremo oriental del mar Mediterráneo, Israel reúne en una superficie compacta paisajes costeros, zonas montañosas, la depresión del mar Muerto y el desierto del Néguev. Su territorio concentra lugares fundamentales para el judaísmo, el cristianismo y el islam junto a una escena urbana contemporánea.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#lugares" class="px-5 py-2.5 rounded-lg bg-accentSand text-bgBase text-sm font-medium hover:opacity-90 transition">
+            Explorar destinos
+          </a>
+          <a href="#galeria" class="px-5 py-2.5 rounded-lg bg-surface border border-borderHair text-textMain text-sm font-medium hover:bg-surfaceAlt transition">
+            Ver fotografías
+          </a>
+        </div>
+      </div>
+
+      <!-- Nota neutral sobre estatus de la capital -->
+      <div class="mt-12 p-5 rounded-xl bg-surface border border-borderHair text-sm text-textMuted leading-relaxed reveal">
+        <span class="text-accentSand font-medium">Nota informativa:</span> Jerusalén está declarada como capital por Israel, aunque su estatus internacional es objeto de disputa y la mayoría de las embajadas extranjeras se encuentran en Tel Aviv.
+      </div>
+
+      <!-- Ficha de datos clave minimalista -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-borderHair border border-borderHair rounded-xl overflow-hidden reveal">
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Ubicación</p>
+          <p class="text-sm text-textMain">Oriente Medio, costa oriental del mar Mediterráneo</p>
+        </div>
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Idioma oficial y estatus</p>
+          <p class="text-sm text-textMain">Hebreo (oficial); el árabe tiene estatus especial según la Ley Básica de 2018</p>
+        </div>
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Moneda</p>
+          <p class="text-sm text-textMain">Nuevo séquel israelí (ILS / ₪)</p>
+        </div>
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Huso horario</p>
+          <p class="text-sm text-textMain">IST (UTC+2) · IDT (UTC+3 en verano)</p>
+        </div>
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Prefijo telefónico</p>
+          <p class="text-sm text-textMain">+972</p>
+        </div>
+        <div class="bg-surface p-5">
+          <p class="text-xs uppercase tracking-wider text-textMuted mb-1">Enchufes y voltaje</p>
+          <p class="text-sm text-textMain">Tipo H (compatible con clavijas europeas tipo C de dos patas redondas) · 230 V, 50 Hz</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-borderHair max-w-6xl mx-auto">
+
+    <!-- 2. LUGARES DE INTERÉS -->
+    <section id="lugares" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-2">Recorrido esencial</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-textMain">Lugares de interés</h2>
+        </div>
+
+        <!-- Filtros minimalistas -->
+        <div class="flex flex-wrap gap-2" id="place-filters" role="group" aria-label="Filtrar lugares por categoría">
+          <button type="button" data-filter="todos" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-medium bg-accentSand text-bgBase transition">Todos</button>
+          <button type="button" data-filter="historia" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Historia</button>
+          <button type="button" data-filter="ciudad" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Ciudad</button>
+          <button type="button" data-filter="naturaleza" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Naturaleza</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="places-grid">
+        <!-- 1. Ciudad Vieja de Jerusalén -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="historia">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSand">Historia</span>
+            <span>UNESCO · 1981</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Ciudad Vieja de Jerusalén</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Recinto amurallado Patrimonio de la Humanidad que alberga el Muro Occidental, la Iglesia del Santo Sepulcro y la Cúpula de la Roca, tres enclaves clave de valor histórico y religioso.
+          </p>
+        </article>
+
+        <!-- 2. Tel Aviv-Yafo -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="ciudad">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSlate">Ciudad</span>
+            <span>UNESCO · 2003</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Tel Aviv-Yafo</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Destaca por la Ciudad Blanca y su arquitectura Bauhaus (Patrimonio UNESCO desde 2003), el paseo marítimo Tayelet frente al Mediterráneo y el antiguo puerto histórico de Yafo.
+          </p>
+        </article>
+
+        <!-- 3. Masada y Mar Muerto -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="naturaleza historia">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSand">Historia · Naturaleza</span>
+            <span>UNESCO · 2001</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Masada y Mar Muerto</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Fortaleza antigua sobre una meseta del desierto de Judea (Patrimonio UNESCO 2001). A sus pies, el Mar Muerto constituye el punto terrestre más bajo del planeta, aprox. a -430 m bajo el nivel del mar.
+          </p>
+        </article>
+
+        <!-- 4. Cesarea Marítima y Akko/Acre -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="historia">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSand">Historia</span>
+            <span>UNESCO · 2001 (Akko)</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Cesarea Marítima y Akko</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Cesarea conserva el antiguo puerto romano construido por Herodes el Grande; más al norte, Akko (Acre) preserva una ciudad amurallada de época otomana y cruzada.
+          </p>
+        </article>
+
+        <!-- 5. Nazaret y Lago de Tiberíades -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="ciudad naturaleza">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSlate">Ciudad · Naturaleza</span>
+            <span>Galilea</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Nazaret y Lago de Tiberíades</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            En la región norte de Galilea se unen la tradición histórica de Nazaret y las orillas del Lago de Tiberíades (Mar de Galilea), principal reservorio de agua dulce del país.
+          </p>
+        </article>
+
+        <!-- 6. Desierto del Néguev y cráter de Ramón -->
+        <article class="place-item bg-surface border border-borderHair rounded-xl p-6 hover:border-accentSand/40 transition reveal" data-category="naturaleza">
+          <div class="flex items-center justify-between text-xs text-textMuted mb-3">
+            <span class="text-accentSlate">Naturaleza</span>
+            <span>Sur</span>
+          </div>
+          <h3 class="font-serif text-xl text-textMain mb-2">Desierto del Néguev y cráter de Ramón</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Paisajes áridos de cañones y cielos despejados que culminan en el cráter de Ramón (Makhtesh Ramon), una formación geológica de erosión única en el sur del país.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-borderHair max-w-6xl mx-auto">
+
+    <!-- 3. GASTRONOMÍA -->
+    <section id="gastronomia" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="max-w-2xl mb-10 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-2">Sabores cotidianos</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-textMain mb-3">Gastronomía</h2>
+        <p class="text-sm text-textMuted leading-relaxed">
+          Una cocina de raíz mediterránea y levantina donde predominan las legumbres, las hierbas frescas y la comida callejera. En el país conviven establecimientos sujetos a las normas alimentarias <em>kosher</em> (judaísmo) y <em>halal</em> (islam), además de locales seculares. Pulsa en cada plato para ver sus ingredientes y consejos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="food-grid">
+        <!-- Tarjetas generadas dinámicamente -->
+      </div>
+    </section>
+
+    <hr class="border-borderHair max-w-6xl mx-auto">
+
+    <!-- 4. CULTURA Y TRADICIONES -->
+    <section id="cultura" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="max-w-2xl mb-10 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-2">Ritmo y calendario</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-textMain mb-3">Cultura y tradiciones</h2>
+        <p class="text-sm text-textMuted leading-relaxed">
+          La vida cotidiana refleja la convivencia de festividades judías, cristianas y musulmanas a lo largo del año.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSand mb-1">Semanal</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Shabat</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Desde el atardecer del viernes hasta el atardecer del sábado. Implica el cierre parcial o total del transporte público en muchas ciudades, salvo excepciones como Haifa o el uso de taxis y furgonetas compartidas (<em>sherut</em>).
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSlate mb-1">Primavera</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Pésaj (Pascua judía)</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Celebración de una semana que conmemora el Éxodo. Conviene planificar reservas y restaurantes con antelación, ya que muchos locales adaptan su carta o cierran en los días festivos.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSand mb-1">Otoño</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Rosh Hashaná y Yom Kipur</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Rosh Hashaná marca el Año Nuevo judío. Días después, durante Yom Kipur (Día del Perdón), el país prácticamente se detiene durante unas 25 horas: cierran comercios, aeropuertos y cesa la circulación de vehículos.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSlate mb-1">Invierno</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Janucá</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Fiesta de las Luces de ocho días caracterizada por el encendido diario del candelabro (<em>janukiá</em>) y dulces tradicionales fritos.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSand mb-1">Calendario cristiano</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Navidad y Semana Santa</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Tienen especial protagonismo histórico y litúrgico en ciudades como Jerusalén y Nazaret, siguiendo tanto calendarios occidentales como orientales.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-borderHair rounded-xl p-6">
+          <p class="text-xs uppercase tracking-wider text-accentSlate mb-1">Calendario lunar islámico</p>
+          <h3 class="font-serif text-xl text-textMain mb-2">Ramadán y Eid al-Fitr</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Mes sagrado de ayuno diurno y posterior celebración de ruptura del ayuno, con gran vida vespertina en los mercados y barrios históricos de comunidades musulmanas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-borderHair max-w-6xl mx-auto">
+
+    <!-- 5. GALERÍA DE FOTOGRAFÍAS (CON LAS 2 FOTOS DEL USUARIO + 2 SVG MINIMALISTAS) -->
+    <section id="galeria" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="max-w-2xl mb-10 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-2">Archivo visual</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-textMain mb-3">Galería de fotografías</h2>
+        <p class="text-sm text-textMuted">Pulsa sobre cualquier imagen o ilustración para ampliarla en el visor oscuro.</p>
+      </div>
+
+      <!-- Cuadrícula 2×2 equilibrada -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- Foto real 1: Jerusalén -->
+        <figure class="group bg-surface border border-borderHair rounded-xl overflow-hidden hover:border-accentSand/50 transition cursor-pointer" data-lightbox-index="0">
+          <div class="relative aspect-[16/10] w-full bg-surfaceAlt overflow-hidden">
+            <img
+              src="img/jerusalen.jpeg"
+              alt="Vista panorámica de la Ciudad Vieja de Jerusalén al atardecer con la Cúpula de la Roca y las murallas históricas"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            >
+            <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-surfaceAlt text-textMuted">
+              <svg class="w-8 h-8 mb-3 text-accentSand/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <p class="text-sm text-textMain font-medium mb-1">Imagen local pendiente</p>
+              <p class="text-xs max-w-xs">Coloca el archivo <code class="text-accentSand">jerusalen.jpg</code> dentro de la carpeta <code class="text-accentSand">img/</code> junto a <code class="text-accentSand">index.html</code>.</p>
+            </div>
+          </div>
+          <figcaption class="px-5 py-3.5 flex items-center justify-between">
+            <span class="text-sm text-textMain font-medium">Ciudad Vieja de Jerusalén al atardecer</span>
+            <span class="text-xs text-textMuted">Fotografía</span>
+          </figcaption>
+        </figure>
+
+        <!-- Foto real 2: Tel Aviv -->
+        <figure class="group bg-surface border border-borderHair rounded-xl overflow-hidden hover:border-accentSand/50 transition cursor-pointer" data-lightbox-index="1">
+          <div class="relative aspect-[16/10] w-full bg-surfaceAlt overflow-hidden">
+            <img
+              src="img/tel-aviv.jpeg"
+              alt="Paseo marítimo y playa de Tel Aviv con palmeras, ciclistas y el horizonte urbano junto al mar Mediterráneo"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            >
+            <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-surfaceAlt text-textMuted">
+              <svg class="w-8 h-8 mb-3 text-accentSand/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <p class="text-sm text-textMain font-medium mb-1">Imagen local pendiente</p>
+              <p class="text-xs max-w-xs">Coloca el archivo <code class="text-accentSand">tel-aviv.jpg</code> dentro de la carpeta <code class="text-accentSand">img/</code> junto a <code class="text-accentSand">index.html</code>.</p>
+            </div>
+          </div>
+          <figcaption class="px-5 py-3.5 flex items-center justify-between">
+            <span class="text-sm text-textMain font-medium">Paseo marítimo y playa de Tel Aviv</span>
+            <span class="text-xs text-textMuted">Fotografía</span>
+          </figcaption>
+        </figure>
+
+        <!-- Postal SVG minimalista 3: Mar Muerto -->
+        <figure class="group bg-surface border border-borderHair rounded-xl overflow-hidden hover:border-accentSand/50 transition cursor-pointer" data-lightbox-index="2">
+          <div class="aspect-[16/10] w-full bg-surfaceAlt overflow-hidden">
+            <svg viewBox="0 0 640 400" class="w-full h-full group-hover:scale-[1.02] transition duration-500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mmSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1a1d21"/>
+                  <stop offset="65%" stop-color="#2d323a"/>
+                  <stop offset="100%" stop-color="#3f4650"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#mmSky)"/>
+              <circle cx="470" cy="118" r="34" fill="#c4b59d" opacity="0.28"/>
+              <path d="M0 210 L140 170 L280 198 L450 158 L640 192 L640 230 L0 230 Z" fill="#22262c"/>
+              <rect x="0" y="226" width="640" height="174" fill="#181b20"/>
+              <line x1="90" y1="264" x2="290" y2="264" stroke="#7a8b99" stroke-width="1.5" opacity="0.35"/>
+              <line x1="340" y1="292" x2="560" y2="292" stroke="#c4b59d" stroke-width="1.5" opacity="0.25"/>
+              <path d="M0 342 Q170 326 360 348 T640 336 L640 400 L0 400 Z" fill="#e8eaed" opacity="0.12"/>
+            </svg>
+          </div>
+          <figcaption class="px-5 py-3.5 flex items-center justify-between">
+            <span class="text-sm text-textMain font-medium">Mar Muerto (aprox. -430 m)</span>
+            <span class="text-xs text-textMuted">Ilustración minimalista</span>
+          </figcaption>
+        </figure>
+
+        <!-- Postal SVG minimalista 4: Desierto del Néguev -->
+        <figure class="group bg-surface border border-borderHair rounded-xl overflow-hidden hover:border-accentSand/50 transition cursor-pointer" data-lightbox-index="3">
+          <div class="aspect-[16/10] w-full bg-surfaceAlt overflow-hidden">
+            <svg viewBox="0 0 640 400" class="w-full h-full group-hover:scale-[1.02] transition duration-500" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#1a1d21"/>
+              <circle cx="170" cy="108" r="28" fill="#c4b59d" opacity="0.35"/>
+              <path d="M0 245 Q120 190 260 232 T640 205 L640 400 L0 400 Z" fill="#252930"/>
+              <path d="M0 288 Q160 240 360 292 T640 265 L640 400 L0 400 Z" fill="#2d323a"/>
+              <path d="M0 338 Q220 315 440 346 T640 328 L640 400 L0 400 Z" fill="#c4b59d" opacity="0.18"/>
+            </svg>
+          </div>
+          <figcaption class="px-5 py-3.5 flex items-center justify-between">
+            <span class="text-sm text-textMain font-medium">Desierto del Néguev · Cráter de Ramón</span>
+            <span class="text-xs text-textMuted">Ilustración minimalista</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Consejos visuales -->
+      <div id="consejos-visuales" class="mt-8 bg-surface border border-borderHair rounded-xl p-6 reveal">
+        <h3 class="font-serif text-lg text-textMain mb-2">Consejos visuales</h3>
+        <p class="text-sm text-textMuted leading-relaxed">
+          La luz cálida del amanecer y del atardecer realza la piedra caliza de Jerusalén y los relieves del desierto del Néguev. En la costa de Tel Aviv, el paseo marítimo ofrece composiciones despejadas a primera hora de la mañana.
+        </p>
+      </div>
+    </section>
+
+    <hr class="border-borderHair max-w-6xl mx-auto">
+
+    <!-- 6. INFORMACIÓN PRÁCTICA -->
+    <section id="info-practica" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="max-w-2xl mb-10 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-accentSand mb-2">Preparación del viaje</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-textMain">Información práctica</h2>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="flex flex-wrap gap-2 mb-6 reveal" role="tablist">
+        <button type="button" data-tab="tab-moverse" class="info-tab active px-4 py-2 rounded-lg text-sm font-medium bg-accentSand text-bgBase transition">Cómo moverse</button>
+        <button type="button" data-tab="tab-clima" class="info-tab px-4 py-2 rounded-lg text-sm font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Clima y vestimenta</button>
+        <button type="button" data-tab="tab-seguridad" class="info-tab px-4 py-2 rounded-lg text-sm font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Seguridad y contacto</button>
+        <button type="button" data-tab="tab-presupuesto" class="info-tab px-4 py-2 rounded-lg text-sm font-medium bg-surface border border-borderHair text-textMuted hover:text-textMain transition">Presupuesto orientativo</button>
+      </div>
+
+      <div class="bg-surface border border-borderHair rounded-xl p-6 sm:p-8 reveal">
+        <!-- Tab 1: Cómo moverse -->
+        <div id="tab-moverse" class="tab-panel active">
+          <h3 class="font-serif text-xl text-textMain mb-4">Transporte público y traslados</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-textMuted leading-relaxed">
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Tarjeta Rav-Kav</p>
+              <p>Tarjeta recargable válida para autobuses urbanos e interurbanos, tren ligero y ferrocarril nacional.</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Tren desde Ben Gurión</p>
+              <p>Conexión ferroviaria directa desde el aeropuerto internacional Ben Gurión con Tel Aviv y Jerusalén.</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Sherut (furgonetas compartidas)</p>
+              <p>Alternativa habitual entre ciudades y rutas concretas, especialmente útil cuando disminuye el servicio regular.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Clima y vestimenta -->
+        <div id="tab-clima" class="tab-panel">
+          <h3 class="font-serif text-xl text-textMain mb-4">Clima mediterráneo y recomendaciones</h3>
+          <ul class="space-y-3 text-sm text-textMuted leading-relaxed">
+            <li class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <span class="text-textMain font-medium">Mejor época:</span> Primavera (marzo–mayo) y otoño (septiembre–noviembre) suelen ofrecer temperaturas suaves.
+            </li>
+            <li class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <span class="text-textMain font-medium">Verano e invierno:</span> Veranos calurosos y secos en la costa y el desierto; inviernos frescos con lluvias ocasionales en Jerusalén y Galilea.
+            </li>
+            <li class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <span class="text-textMain font-medium">Vestimenta:</span> Ropa cómoda y transpirable; en lugares de culto se recomienda cubrir hombros y rodillas.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tab 3: Seguridad y contacto -->
+        <div id="tab-seguridad" class="tab-panel">
+          <h3 class="font-serif text-xl text-textMain mb-4">Teléfonos de emergencia en Israel</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-textMuted">Policía</p>
+              <p class="text-2xl font-serif text-textMain mt-1">100</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-textMuted">Ambulancia (Magen David Adom)</p>
+              <p class="text-2xl font-serif text-textMain mt-1">101</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-textMuted">Bomberos</p>
+              <p class="text-2xl font-serif text-textMain mt-1">102</p>
+            </div>
+          </div>
+          <p class="text-xs text-textMuted mb-4">Prefijo internacional: <strong class="text-textMain">+972</strong> · Electricidad: <strong class="text-textMain">230 V, 50 Hz</strong> (enchufes tipo H y tipo C).</p>
+          <div class="p-4 rounded-lg bg-surfaceAlt border border-borderHair text-sm text-textMuted leading-relaxed">
+            <span class="text-accentSand font-medium">Recomendación oficial:</span> Antes de planificar un viaje, consulta las recomendaciones actualizadas de tu gobierno (por ejemplo, el Ministerio de Asuntos Exteriores de España) debido a las condiciones de seguridad regional.
+          </div>
+        </div>
+
+        <!-- Tab 4: Presupuesto orientativo -->
+        <div id="tab-presupuesto" class="tab-panel">
+          <h3 class="font-serif text-xl text-textMain mb-4">Referencias orientativas en nuevos séqueles (ILS / ₪)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-textMuted">
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Comida callejera</p>
+              <p>Opciones rápidas como falafel o sabich en pita resultan las alternativas más económicas para el almuerzo.</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Transporte público</p>
+              <p>Desplazamientos urbanos con tarjeta Rav-Kav permiten controlar mejor el gasto frente a taxis individuales.</p>
+            </div>
+            <div class="bg-bgBase border border-borderHair rounded-lg p-4">
+              <p class="text-textMain font-medium mb-1">Alojamiento y ocio</p>
+              <p>Los precios suelen ser más elevados en Tel Aviv y durante periodos festivos como Pésaj.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preguntas clave -->
+      <div id="preguntas" class="mt-10 reveal">
+        <h3 class="font-serif text-2xl text-textMain mb-4">Preguntas clave</h3>
+        <div class="space-y-2.5">
+          <details class="group bg-surface border border-borderHair rounded-xl px-5 py-4">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-medium text-textMain">
+              ¿Necesito adaptador para mis cargadores europeos?
+              <span class="text-textMuted group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="text-sm text-textMuted mt-3 leading-relaxed">
+              Los enchufes israelíes son de tipo H (tres clavijas), pero la mayoría aceptan clavijas europeas tipo C de dos patas redondas. Para equipos con toma de tierra (tipo F) sí es recomendable llevar adaptador.
+            </p>
+          </details>
+          <details class="group bg-surface border border-borderHair rounded-xl px-5 py-4">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-medium text-textMain">
+              ¿Funciona el transporte público en sábado?
+              <span class="text-textMuted group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="text-sm text-textMuted mt-3 leading-relaxed">
+              Durante el Shabat (atardecer del viernes al atardecer del sábado), la mayoría del transporte público interrumpe su servicio. En ciudades como Haifa existe servicio parcial, y los taxis o <em>sherut</em> siguen operando.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER MINIMALISTA -->
+  <footer class="border-t border-borderHair py-10 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-textMuted">
+      <p>Proyecto académico · Grupo Israel · Versión 2.0 (Minimalista)</p>
+      <p>Contenido educativo con fines informativos</p>
+    </div>
+  </footer>
+
+  <!-- MODAL GASTRONOMÍA -->
+  <div id="food-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="food-modal-title">
+    <div class="bg-surface border border-borderHair rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button id="food-modal-close" type="button" aria-label="Cerrar detalle" class="absolute top-4 right-4 text-textMuted hover:text-textMain p-1 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <p id="food-modal-tag" class="text-[11px] uppercase tracking-widest text-accentSand mb-1"></p>
+      <h3 id="food-modal-title" class="font-serif text-2xl text-textMain mb-3"></h3>
+      <p id="food-modal-desc" class="text-sm text-textMuted leading-relaxed mb-4"></p>
+      <div class="border-t border-borderHair pt-3 mb-3">
+        <p class="text-xs uppercase tracking-wider text-textMain mb-1">Ingredientes clave</p>
+        <p id="food-modal-ingredients" class="text-sm text-textMuted leading-relaxed"></p>
+      </div>
+      <div class="bg-bgBase border border-borderHair rounded-lg p-3.5">
+        <p class="text-xs uppercase tracking-wider text-accentSand mb-1">Nota</p>
+        <p id="food-modal-tip" class="text-sm text-textMuted leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX GALERÍA -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="max-w-4xl w-full relative">
+      <button id="lb-close" type="button" aria-label="Cerrar visor" class="absolute -top-10 right-0 text-textMuted hover:text-textMain transition p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="bg-surface border border-borderHair rounded-xl overflow-hidden shadow-2xl">
+        <div id="lb-media" class="w-full aspect-[16/10] bg-bgBase flex items-center justify-center overflow-hidden"></div>
+        <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-borderHair">
+          <div>
+            <h3 id="lb-title" class="font-serif text-lg text-textMain"></h3>
+            <p id="lb-caption" class="text-xs text-textMuted mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="lb-prev" type="button" class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderHair text-xs text-textMuted hover:text-textMain transition">← Anterior</button>
+            <button id="lb-next" type="button" class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderHair text-xs text-textMuted hover:text-textMain transition">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. Menú desplegable de escritorio (clic + hover)
+    const dropdownGroups = document.querySelectorAll('.dropdown-group');
+    dropdownGroups.forEach(group => {
+      const btn = group.querySelector('.dropdown-trigger');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = group.classList.contains('open');
+        dropdownGroups.forEach(g => {
+          g.classList.remove('open');
+          g.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          group.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      group.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          group.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    });
+
+    document.addEventListener('click', () => {
+      dropdownGroups.forEach(g => {
+        g.classList.remove('open');
+        g.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 2. Cajón móvil
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const burgerIcon = document.getElementById('burger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileToggle.addEventListener('click', () => {
+      const hidden = mobileDrawer.classList.toggle('hidden');
+      burgerIcon.classList.toggle('hidden', !hidden);
+      closeIcon.classList.toggle('hidden', hidden);
+      mobileToggle.setAttribute('aria-expanded', String(!hidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        burgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 3. Reveal sutil en scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Filtros de lugares de interés
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const placeItems = document.querySelectorAll('.place-item');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => {
+          p.classList.remove('bg-accentSand', 'text-bgBase', 'active');
+          p.classList.add('bg-surface', 'border', 'border-borderHair', 'text-textMuted');
+        });
+        pill.classList.add('bg-accentSand', 'text-bgBase', 'active');
+        pill.classList.remove('bg-surface', 'border', 'border-borderHair', 'text-textMuted');
+
+        const filter = pill.dataset.filter;
+        placeItems.forEach(item => {
+          const cats = item.dataset.category.split(' ');
+          const show = filter === 'todos' || cats.includes(filter);
+          item.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    // 5. Gastronomía + Modal
+    const foods = [
+      {
+        name: 'Hummus',
+        tag: 'Tradicional · Vegano',
+        desc: 'Crema templada de garbanzos y tahini acompañada de aceite de oliva, especias y pan pita recién hecho.',
+        ingredients: 'Garbanzos, tahini (pasta de sésamo), limón, ajo, aceite de oliva y comino.',
+        tip: 'Se consume habitualmente como plato principal de almuerzo en locales especializados.'
+      },
+      {
+        name: 'Falafel',
+        tag: 'Comida callejera',
+        desc: 'Croquetas crujientes de garbanzo con hierbas servidas en pan pita con ensalada fresca y tahini.',
+        ingredients: 'Garbanzos remojados, perejil, cilantro, ajo, especias y salsa tahini.',
+        tip: 'Opción muy extendida y apta para dietas vegetarianas y veganas.'
+      },
+      {
+        name: 'Shakshuka',
+        tag: 'Desayuno / Cena',
+        desc: 'Huevos escalfados en salsa especiada de tomate y pimiento servidos directamente en sartén.',
+        ingredients: 'Huevos, tomate, pimiento rojo, cebolla, ajo, pimentón y comino.',
+        tip: 'Se acompaña con pan crujiente para aprovechar la salsa caliente.'
+      },
+      {
+        name: 'Sabich',
+        tag: 'Comida callejera',
+        desc: 'Pan pita relleno de berenjena frita, huevo duro, ensalada, tahini y salsa de mango encurtido (amba).',
+        ingredients: 'Berenjena, huevo duro, pan pita, hummus, tahini, ensalada y amba.',
+        tip: 'Muy popular en Tel Aviv como alternativa rápida y nutritiva al mediodía.'
+      },
+      {
+        name: 'Shawarma',
+        tag: 'Asado tradicional',
+        desc: 'Finas láminas de carne especiada asada en eje vertical, servidas en pita o pan plano laffa.',
+        ingredients: 'Carne de ave, cordero o ternera marinada, ensaladas, encurtidos y tahini.',
+        tip: 'En restaurantes kosher o halal la carne se prepara según sus respectivas normas alimentarias.'
+      },
+      {
+        name: 'Kubbeh / Bourekas',
+        tag: 'Horno y tradición',
+        desc: 'El kubbeh es un guiso o masa rellena de origen mesopotámico; los bourekas son hojaldres salados de queso o patata.',
+        ingredients: 'Sémola o masa hojaldrada, rellenos salados, semillas de sésamo y especias.',
+        tip: 'Los bourekas recién horneados suelen encontrarse en panaderías y mercados por la mañana.'
+      },
+      {
+        name: 'Kanafeh',
+        tag: 'Dulce',
+        desc: 'Postre tradicional de masa fina rallada, queso dulce y almíbar aromático con pistachos.',
+        ingredients: 'Masa kataifi, queso fresco suave, almíbar de azahar o rosas y pistacho molido.',
+        tip: 'Se sirve templado y combina bien con café o té con menta.'
+      }
+    ];
+
+    const foodGrid = document.getElementById('food-grid');
+    foods.forEach((food, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left bg-surface border border-borderHair rounded-xl p-5 hover:border-accentSand/45 transition flex flex-col justify-between reveal';
+      card.innerHTML = `
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-accentSand mb-2">${food.tag}</p>
+          <h3 class="font-serif text-lg text-textMain mb-2">${food.name}</h3>
+          <p class="text-sm text-textMuted leading-relaxed">${food.desc}</p>
+        </div>
+        <span class="mt-4 text-xs text-accentSlate">Ver detalle →</span>
+      `;
+      card.addEventListener('click', () => openFoodModal(idx));
+      foodGrid.appendChild(card);
+      observer.observe(card);
+    });
+
+    const foodModal = document.getElementById('food-modal');
+    function openFoodModal(idx) {
+      const f = foods[idx];
+      document.getElementById('food-modal-tag').textContent = f.tag;
+      document.getElementById('food-modal-title').textContent = f.name;
+      document.getElementById('food-modal-desc').textContent = f.desc;
+      document.getElementById('food-modal-ingredients').textContent = f.ingredients;
+      document.getElementById('food-modal-tip').textContent = f.tip;
+      foodModal.classList.remove('hidden');
+      foodModal.classList.add('flex');
+    }
+    function closeFoodModal() {
+      foodModal.classList.add('hidden');
+      foodModal.classList.remove('flex');
+    }
+    document.getElementById('food-modal-close').addEventListener('click', closeFoodModal);
+    foodModal.addEventListener('click', (e) => { if (e.target === foodModal) closeFoodModal(); });
+
+    // 6. Lightbox de galería (soporta fotos reales + SVGs)
+    const lbItems = [
+      {
+        type: 'img',
+        src: 'img/jerusalen.jpg',
+        alt: 'Vista panorámica de la Ciudad Vieja de Jerusalén al atardecer con la Cúpula de la Roca y las murallas históricas',
+        title: 'Ciudad Vieja de Jerusalén al atardecer',
+        caption: 'Murallas históricas y la Cúpula de la Roca iluminadas al caer la tarde.'
+      },
+      {
+        type: 'img',
+        src: 'img/tel-aviv.jpg',
+        alt: 'Paseo marítimo y playa de Tel Aviv con palmeras, ciclistas y el horizonte urbano junto al mar Mediterráneo',
+        title: 'Paseo marítimo y playa de Tel Aviv',
+        caption: 'El Tayelet y la franja costera mediterránea frente al perfil urbano.'
+      },
+      {
+        type: 'svg',
+        title: 'Mar Muerto (aprox. -430 m)',
+        caption: 'Ilustración minimalista del punto terrestre más bajo del planeta.',
+        svg: `<svg viewBox="0 0 640 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="400" fill="#1a1d21"/><circle cx="470" cy="118" r="34" fill="#c4b59d" opacity="0.28"/><path d="M0 210 L140 170 L280 198 L450 158 L640 192 L640 230 L0 230 Z" fill="#22262c"/><rect x="0" y="226" width="640" height="174" fill="#181b20"/><line x1="90" y1="264" x2="290" y2="264" stroke="#7a8b99" stroke-width="1.5" opacity="0.35"/><path d="M0 342 Q170 326 360 348 T640 336 L640 400 L0 400 Z" fill="#e8eaed" opacity="0.12"/></svg>`
+      },
+      {
+        type: 'svg',
+        title: 'Desierto del Néguev · Cráter de Ramón',
+        caption: 'Ilustración minimalista de los relieves áridos del sur.',
+        svg: `<svg viewBox="0 0 640 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="400" fill="#1a1d21"/><circle cx="170" cy="108" r="28" fill="#c4b59d" opacity="0.35"/><path d="M0 245 Q120 190 260 232 T640 205 L640 400 L0 400 Z" fill="#252930"/><path d="M0 288 Q160 240 360 292 T640 265 L640 400 L0 400 Z" fill="#2d323a"/><path d="M0 338 Q220 315 440 346 T640 328 L640 400 L0 400 Z" fill="#c4b59d" opacity="0.18"/></svg>`
+      }
+    ];
+
+    let lbIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lbMedia = document.getElementById('lb-media');
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      const item = lbItems[idx];
+      if (item.type === 'img') {
+        lbMedia.innerHTML = `<img src="${item.src}" alt="${item.alt}" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=\\'p-8 text-center text-sm text-textMuted\\'>Archivo <code class=\\'text-accentSand\\'>${item.src}</code> no encontrado en la carpeta local.</div>'">`;
+      } else {
+        lbMedia.innerHTML = item.svg;
+      }
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-caption').textContent = item.caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-lightbox-index]').forEach(fig => {
+      fig.addEventListener('click', () => openLightbox(Number(fig.dataset.lightboxIndex)));
+    });
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => openLightbox((lbIndex - 1 + lbItems.length) % lbItems.length));
+    document.getElementById('lb-next').addEventListener('click', () => openLightbox((lbIndex + 1) % lbItems.length));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFoodModal();
+        closeLightbox();
+      }
+    });
+
+    // 7. Pestañas de Información práctica
+    const infoTabs = document.querySelectorAll('.info-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    infoTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        infoTabs.forEach(t => {
+          t.classList.remove('bg-accentSand', 'text-bgBase', 'active');
+          t.classList.add('bg-surface', 'border', 'border-borderHair', 'text-textMuted');
+        });
+        tab.classList.add('bg-accentSand', 'text-bgBase', 'active');
+        tab.classList.remove('bg-surface', 'border', 'border-borderHair', 'text-textMuted');
+        const target = tab.dataset.tab;
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === target));
+      });
+    });
+  </script>
+</body>
+</html>
